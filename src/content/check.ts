@@ -46,7 +46,7 @@ export function checkProject(project: Project): Issue[] {
   if (project.sample) todo('範例資料，換成真實內容後刪掉 sample');
   if (project.featured && !project.cover) todo('精選專案沒有封面圖，放一張 cover.webp 到資料夾即可');
 
-  // 草稿不會上線，未完成的地方只提醒、不擋部署
+  // 草稿不會上線，未填完只提醒、不擋部署（型別仍由 tsc 檢查）
   return project.draft ? issues.map((issue) => ({ ...issue, level: 'todo' as const })) : issues;
 }
 

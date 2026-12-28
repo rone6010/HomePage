@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import App from '../src/App';
 import { personalInfo, sections, projects } from '../src/content';
 
@@ -9,9 +9,11 @@ describe('App Integration', () => {
     for (const { title } of Object.values(sections)) {
       expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
     }
-    for (const { title } of projects) {
-      expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
-    }
+    // 草稿可能與其他專案同名（例如剛建立的範本），所以比對數量而非逐一取得唯一標題
+    const buttons = within(screen.getByRole('region', { name: sections.projects.title })).getAllByRole('button');
+    expect(buttons.map((el) => el.getAttribute('aria-label')).sort()).toEqual(
+      projects.map((p) => `查看 ${p.title} 詳細資訊`).sort(),
+    );
     expect(screen.getByText(personalInfo.title)).toBeInTheDocument();
     expect(screen.getByText(/All rights reserved/i)).toBeInTheDocument();
   });
