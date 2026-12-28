@@ -26,12 +26,15 @@ export interface SkillCategory {
   skills: SkillItem[];
 }
 
-export type ProjectCategory = 'All' | 'Web App' | 'AI / Data' | 'Mobile' | 'Open Source' | 'Tools';
+/** 專案分類。新增分類只需改這裡；陣列順序即篩選鈕的顯示順序 */
+export const PROJECT_CATEGORIES = ['Web App', 'AI / Data', 'Mobile', 'Open Source', 'Tools'] as const;
+
+export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
 
 export interface Project {
   id: string;
   title: string;
-  category: 'Web App' | 'AI / Data' | 'Mobile' | 'Open Source' | 'Tools';
+  category: ProjectCategory;
   description: string;
   fullDescription: string;
   highlights: string[];

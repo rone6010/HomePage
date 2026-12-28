@@ -16,7 +16,8 @@ describe('Projects Component', () => {
     expect(screen.getByRole('button', { name: 'Web App' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'AI / Data' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Tools' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Open Source' })).toBeInTheDocument();
+    // 沒有專案的分類不顯示
+    expect(screen.queryByRole('button', { name: 'Open Source' })).not.toBeInTheDocument();
   });
 
   it('filters projects when category button is clicked', () => {
@@ -27,10 +28,6 @@ describe('Projects Component', () => {
     expect(screen.getByText('AI Prompt Studio')).toBeInTheDocument();
     expect(screen.queryByText('DevFlow Workspace')).not.toBeInTheDocument();
     expect(screen.queryByText('Git Visualizer CLI')).not.toBeInTheDocument();
-
-    // Filter to 'Open Source' which has no projects in default list
-    fireEvent.click(screen.getByRole('button', { name: 'Open Source' }));
-    expect(screen.getByText('此分類下目前暫無專案，敬請期待！')).toBeInTheDocument();
 
     // Back to 'All'
     fireEvent.click(screen.getByRole('button', { name: '全部專案 (All)' }));
@@ -107,9 +104,6 @@ describe('Projects Component', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'AI / Data' }));
     expect(screen.getByText('共 1 個專案')).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Open Source' }));
-    expect(screen.queryByText(/共 \d+ 個專案/)).not.toBeInTheDocument();
   });
 
   it('gives card action links names that identify the project', () => {

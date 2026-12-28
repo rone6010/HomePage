@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Copy, Check, Send, Sparkles, AlertCircle } from 'lucide-react';
 import { PersonalInfo } from '../types';
 import { SectionHeading } from './SectionHeading';
-import { GithubIcon, LinkedinIcon, TwitterIcon } from './icons';
+import { GithubIcon, LinkedinIcon, XIcon } from './icons';
 
 interface ContactProps {
   info: PersonalInfo;
@@ -59,7 +59,7 @@ export function Contact({ info }: ContactProps) {
   const socialLinks = [
     { label: 'GitHub', href: info.socials.github, Icon: GithubIcon },
     { label: 'LinkedIn', href: info.socials.linkedin, Icon: LinkedinIcon },
-    { label: 'X / Twitter', href: info.socials.twitter, Icon: TwitterIcon },
+    { label: 'X (Twitter)', href: info.socials.twitter, Icon: XIcon },
   ].filter((link): link is typeof link & { href: string } => Boolean(link.href));
 
   return (

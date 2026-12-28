@@ -1,7 +1,7 @@
 import { useState, useMemo, useCallback } from 'react';
 import { FolderGit2, FolderOpen } from 'lucide-react';
 import clsx from 'clsx';
-import { Project, ProjectCategory } from '../types';
+import { Project, ProjectCategory, PROJECT_CATEGORIES } from '../types';
 import { ProjectCard } from './ProjectCard';
 import { ProjectModal } from './ProjectModal';
 import { SectionHeading } from './SectionHeading';
@@ -11,14 +11,14 @@ interface ProjectsProps {
 }
 
 export function Projects({ projects }: ProjectsProps) {
-  const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
+  const [activeCategory, setActiveCategory] = useState<ProjectCategory | 'All'>('All');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
-  const categories = useMemo<ProjectCategory[]>(() => {
-    const defaultCategories: ProjectCategory[] = ['All', 'Web App', 'AI / Data', 'Tools', 'Open Source'];
-    const projectCategories = projects.map(p => p.category);
-    return Array.from(new Set([...defaultCategories, ...projectCategories])) as ProjectCategory[];
-  }, [projects]);
+  // 只列出實際有專案的分類，避免點進去是空的
+  const categories = useMemo<(ProjectCategory | 'All')[]>(
+    () => ['All', ...PROJECT_CATEGORIES.filter((cat) => projects.some((p) => p.category === cat))],
+    [projects],
+  );
 
   const filteredProjects = activeCategory === 'All'
     ? projects

@@ -1,6 +1,6 @@
 import { Mail, ArrowRight, FolderGit2 } from 'lucide-react';
 import { PersonalInfo } from '../types';
-import { GithubIcon, LinkedinIcon, TwitterIcon } from './icons';
+import { GithubIcon, LinkedinIcon, XIcon } from './icons';
 
 interface HeroProps {
   info: PersonalInfo;
@@ -11,8 +11,8 @@ const socialLinkClass =
 
 export function Hero({ info }: HeroProps) {
   return (
-    <section className="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
-      {/* Background Decorative Gradients */}
+    <section className="relative isolate overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
+      {/* 背景光暈。section 需有 isolate，否則 -z-10 會落到 App 外層底色之下而看不見 */}
       <div aria-hidden="true" className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-cyan-500/15 dark:bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none -z-10" />
       <div aria-hidden="true" className="absolute top-1/3 right-1/4 w-[300px] h-[300px] bg-indigo-500/15 dark:bg-indigo-500/10 blur-[100px] rounded-full pointer-events-none -z-10" />
 
@@ -89,10 +89,10 @@ export function Hero({ info }: HeroProps) {
                 href={info.socials.twitter}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Twitter"
+                aria-label="X (Twitter)"
                 className={`${socialLinkClass} hover:text-sky-600 dark:hover:text-sky-400`}
               >
-                <TwitterIcon className="w-5 h-5" />
+                <XIcon className="w-5 h-5" />
               </a>
             )}
           </div>
