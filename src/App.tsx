@@ -19,9 +19,9 @@ export default function App() {
       <Navbar name={personalInfo.name} sections={sections} />
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         <Hero info={personalInfo} />
-        <About info={personalInfo} categories={skillCategories} copy={sections.about} skillsCopy={sections.skills} />
         <Projects projects={projects} copy={sections.projects} />
         <Experience experiences={experiences} copy={sections.experience} />
+        <About info={personalInfo} categories={skillCategories} copy={sections.about} skillsCopy={sections.skills} />
         <Contact info={personalInfo} copy={sections.contact} />
       </main>
       <Footer info={personalInfo} />

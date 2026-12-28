@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="ui-sans-serif, system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#e0f2fe" />
+<rect x="100" y="90" width="1400" height="250" rx="24" fill="#ffffff" />
+<text x="148" y="152" font-size="30" font-weight="700" fill="#0f172a" >提示詞</text>
+<rect x="148" y="188" width="1180" height="18" rx="8" fill="#cbd5e1" />
+<rect x="148" y="224" width="1040" height="18" rx="8" fill="#cbd5e1" />
+<rect x="148" y="260" width="1240" height="18" rx="8" fill="#cbd5e1" />
+<rect x="148" y="296" width="520" height="18" rx="8" fill="#67e8f9" />
+<rect x="100" y="390" width="440" height="520" rx="24" fill="#ffffff" />
+<text x="140" y="456" font-size="32" font-weight="700" fill="#0f172a" >模型 A</text>
+<text x="500" y="456" font-size="24" font-weight="500" fill="#64748b" text-anchor="end">2.4 秒</text>
+<rect x="140" y="496" width="300" height="18" rx="8" fill="#e2e8f0" />
+<rect x="140" y="536" width="340" height="18" rx="8" fill="#e2e8f0" />
+<rect x="140" y="576" width="260" height="18" rx="8" fill="#e2e8f0" />
+<rect x="140" y="616" width="320" height="18" rx="8" fill="#e2e8f0" />
+<rect x="140" y="656" width="210" height="18" rx="8" fill="#e2e8f0" />
+<text x="140" y="790" font-size="76" font-weight="800" fill="#475569" >72</text>
+<text x="246" y="790" font-size="28" font-weight="500" fill="#64748b" >分</text>
+<rect x="140" y="830" width="360" height="20" rx="10" fill="#e2e8f0" />
+<rect x="140" y="830" width="259" height="20" rx="10" fill="#94a3b8" />
+<rect x="580" y="390" width="440" height="520" rx="24" fill="#ffffff" stroke="#0e7490" stroke-width="6"/>
+<text x="620" y="456" font-size="32" font-weight="700" fill="#0f172a" >模型 B</text>
+<text x="980" y="456" font-size="24" font-weight="500" fill="#64748b" text-anchor="end">1.8 秒</text>
+<rect x="620" y="496" width="330" height="18" rx="8" fill="#e2e8f0" />
+<rect x="620" y="536" width="280" height="18" rx="8" fill="#bae6fd" />
+<rect x="620" y="576" width="340" height="18" rx="8" fill="#bae6fd" />
+<rect x="620" y="616" width="240" height="18" rx="8" fill="#e2e8f0" />
+<rect x="620" y="656" width="300" height="18" rx="8" fill="#e2e8f0" />
+<text x="620" y="790" font-size="76" font-weight="800" fill="#0e7490" >94</text>
+<text x="726" y="790" font-size="28" font-weight="500" fill="#64748b" >分</text>
+<rect x="620" y="830" width="360" height="20" rx="10" fill="#e2e8f0" />
+<rect x="620" y="830" width="338" height="20" rx="10" fill="#0e7490" />
+<rect x="1060" y="390" width="440" height="520" rx="24" fill="#ffffff" />
+<text x="1100" y="456" font-size="32" font-weight="700" fill="#0f172a" >模型 C</text>
+<text x="1460" y="456" font-size="24" font-weight="500" fill="#64748b" text-anchor="end">3.1 秒</text>
+<rect x="1100" y="496" width="260" height="18" rx="8" fill="#e2e8f0" />
+<rect x="1100" y="536" width="320" height="18" rx="8" fill="#e2e8f0" />
+<rect x="1100" y="576" width="300" height="18" rx="8" fill="#e2e8f0" />
+<rect x="1100" y="616" width="180" height="18" rx="8" fill="#e2e8f0" />
+<text x="1100" y="790" font-size="76" font-weight="800" fill="#475569" >81</text>
+<text x="1206" y="790" font-size="28" font-weight="500" fill="#64748b" >分</text>
+<rect x="1100" y="830" width="360" height="20" rx="10" fill="#e2e8f0" />
+<rect x="1100" y="830" width="292" height="20" rx="10" fill="#94a3b8" />
+</svg>

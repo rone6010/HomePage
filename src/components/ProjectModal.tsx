@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { X, ExternalLink, CheckCircle, Tag } from 'lucide-react';
 import { Project } from '../types';
 import { GithubIcon } from './icons';
+import { ProjectFacts } from './ProjectFacts';
 
 interface ProjectModalProps {
   project: Project | null;
@@ -121,6 +122,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         <div className="space-y-3 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
           <p>{project.fullDescription}</p>
         </div>
+
+        <ProjectFacts project={project} />
 
         {/* Highlights */}
         {project.highlights && project.highlights.length > 0 && (

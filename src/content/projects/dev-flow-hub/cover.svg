@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="ui-sans-serif, system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#312e81" />
+<rect x="100" y="90" width="440" height="820" rx="28" fill="#4338ca" />
+<text x="132" y="152" font-size="32" font-weight="700" fill="#ffffff" >待辦</text>
+<rect x="130" y="190" width="380" height="170" rx="18" fill="#ffffff" />
+<rect x="158" y="218" width="64" height="12" rx="6" fill="#fbbf24" />
+<rect x="158" y="252" width="250" height="18" rx="8" fill="#334155" />
+<rect x="158" y="288" width="170" height="16" rx="8" fill="#cbd5e1" />
+<rect x="130" y="384" width="380" height="130" rx="18" fill="#ffffff" />
+<rect x="158" y="412" width="64" height="12" rx="6" fill="#38bdf8" />
+<rect x="158" y="446" width="290" height="18" rx="8" fill="#334155" />
+<rect x="130" y="538" width="380" height="170" rx="18" fill="#ffffff" />
+<rect x="158" y="566" width="64" height="12" rx="6" fill="#a5b4fc" />
+<rect x="158" y="600" width="210" height="18" rx="8" fill="#334155" />
+<rect x="158" y="636" width="240" height="16" rx="8" fill="#cbd5e1" />
+<rect x="580" y="90" width="440" height="820" rx="28" fill="#4f46e5" />
+<text x="612" y="152" font-size="32" font-weight="700" fill="#ffffff" >進行中</text>
+<rect x="610" y="190" width="380" height="170" rx="18" fill="#ffffff" />
+<rect x="638" y="218" width="64" height="12" rx="6" fill="#34d399" />
+<rect x="638" y="252" width="270" height="18" rx="8" fill="#334155" />
+<rect x="638" y="288" width="200" height="16" rx="8" fill="#cbd5e1" />
+<rect x="1060" y="90" width="440" height="820" rx="28" fill="#4338ca" />
+<text x="1092" y="152" font-size="32" font-weight="700" fill="#ffffff" >完成</text>
+<rect x="1090" y="190" width="380" height="130" rx="18" fill="#ffffff" />
+<rect x="1118" y="218" width="64" height="12" rx="6" fill="#a5b4fc" />
+<rect x="1118" y="252" width="240" height="18" rx="8" fill="#334155" />
+<rect x="1090" y="344" width="380" height="170" rx="18" fill="#ffffff" />
+<rect x="1118" y="372" width="64" height="12" rx="6" fill="#34d399" />
+<rect x="1118" y="406" width="280" height="18" rx="8" fill="#334155" />
+<rect x="1118" y="442" width="180" height="16" rx="8" fill="#cbd5e1" />
+<rect x="610" y="384" width="380" height="170" rx="18" fill="none" stroke="#a5b4fc" stroke-width="4" stroke-dasharray="14 12"/>
+<g transform="rotate(-5 800 640)">
+<rect x="604" y="566" width="392" height="182" rx="22" fill="#1e1b4b" opacity="0.45"/>
+<rect x="610" y="556" width="380" height="170" rx="18" fill="#ffffff" />
+<rect x="638" y="584" width="64" height="12" rx="6" fill="#fb7185" />
+<rect x="638" y="618" width="300" height="18" rx="8" fill="#334155" />
+<rect x="638" y="654" width="190" height="16" rx="8" fill="#cbd5e1" />
+</g>
+</svg>

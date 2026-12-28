@@ -40,8 +40,27 @@ function siteMetaPlugin(): Plugin {
   };
 }
 
+/** 正式建置時不讀取 src/content/drafts/，避免草稿的文字與圖片被打包進公開網站 */
+function excludeDrafts(): Plugin {
+  return {
+    name: 'exclude-drafts',
+    apply: 'build',
+    enforce: 'pre',
+    load(id) {
+      if (id.endsWith('/src/content/drafts.ts')) {
+        return 'export const draftModules = {}; export const draftCovers = {};';
+      }
+    },
+    generateBundle() {
+      for (const id of this.getModuleIds()) {
+        if (id.includes('/src/content/drafts/')) this.error(`草稿被打包進正式網站：${id}`);
+      }
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), siteMetaPlugin()],
+  plugins: [react(), siteMetaPlugin(), excludeDrafts()],
   base: './',
   esbuild: {
     loader: 'tsx',

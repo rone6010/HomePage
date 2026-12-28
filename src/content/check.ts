@@ -1,6 +1,5 @@
 import type { ExperienceItem, Project, SiteMeta } from '../types';
-import { allProjects } from './loadProjects';
-import { experiences, personalInfo, siteMeta } from '.';
+import { experiences, personalInfo, projects, siteMeta } from '.';
 
 // 內容檢查規則：npm test 遇到 error 會失敗（CI 因此擋下部署），npm run content 會列出全部。
 // 網站本身不會匯入這個檔。
@@ -23,7 +22,7 @@ function isWebUrl(value: string): boolean {
 }
 
 export function checkProject(project: Project): Issue[] {
-  const where = `projects/${project.id}`;
+  const where = `${project.draft ? 'drafts' : 'projects'}/${project.id}`;
   const issues: Issue[] = [];
   const error = (message: string) => issues.push({ level: 'error', where, message });
   const todo = (message: string) => issues.push({ level: 'todo', where, message });
@@ -76,10 +75,14 @@ export function checkSite(meta: SiteMeta, info: { email: string; socials: object
 
 /** 找出缺少 project.ts 的資料夾（例如檔名打錯），否則該專案會無聲無息地消失 */
 export function checkFolders(paths: string[]): Issue[] {
-  const folders = new Set(paths.map((p) => p.split('/')[2]));
+  const folders = new Set(paths.map((p) => p.split('/').slice(1, 3).join('/')));
   return [...folders]
-    .filter((folder) => !paths.includes(`./projects/${folder}/project.ts`))
-    .map((folder) => ({ level: 'error', where: `projects/${folder}`, message: '找不到 project.ts' }));
+    .filter((folder) => !paths.includes(`./${folder}/project.ts`))
+    .map((folder) => ({
+      level: folder.startsWith('drafts/') ? 'todo' : 'error',
+      where: folder,
+      message: '找不到 project.ts',
+    }));
 }
 
 export function checkContent(): Issue[] {
@@ -88,11 +91,11 @@ export function checkContent(): Issue[] {
 
   return [
     ...checkSite(siteMeta, personalInfo),
-    ...checkFolders(Object.keys(import.meta.glob('./projects/*/*'))),
-    ...allProjects.flatMap(checkProject),
+    ...checkFolders(Object.keys(import.meta.glob(['./projects/*/*', './drafts/*/*']))),
+    ...projects.flatMap(checkProject),
     ...experiences.flatMap(checkExperience),
     ...duplicated.map((id): Issue => ({ level: 'error', where: `experiences/${id}`, message: 'id 重複' })),
   ];
 }
 
-export { allProjects };
+export { projects };

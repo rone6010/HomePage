@@ -55,8 +55,6 @@ export interface ProjectContent {
   /** 精選：以大版面顯示在最前面 */
   featured?: boolean;
   status?: ProjectStatus;
-  /** 草稿：只在 npm run dev 看得到，不會出現在正式網站 */
-  draft?: boolean;
   /** 範例資料：照常顯示，但 npm run content 會提醒你換掉 */
   sample?: boolean;
 }
@@ -66,6 +64,8 @@ export interface Project extends ProjectContent {
   id: string;
   /** 由同資料夾的 cover.* 自動帶入 */
   cover?: string;
+  /** 放在 src/content/drafts/ 的專案，只在本機看得到 */
+  draft?: boolean;
 }
 
 export interface ExperienceItem {

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Copy, Check, Send, Sparkles, AlertCircle } from 'lucide-react';
+import { Copy, Check, Send, Sparkles, AlertCircle, Rss } from 'lucide-react';
 import { PersonalInfo, SectionCopy } from '../types';
 import { SectionHeading } from './SectionHeading';
 import { GithubIcon, LinkedinIcon, XIcon } from './icons';
@@ -61,6 +61,7 @@ export function Contact({ info, copy }: ContactProps) {
     { label: 'GitHub', href: info.socials.github, Icon: GithubIcon },
     { label: 'LinkedIn', href: info.socials.linkedin, Icon: LinkedinIcon },
     { label: 'X (Twitter)', href: info.socials.x, Icon: XIcon },
+    { label: '部落格', href: info.socials.blog, Icon: Rss },
   ].filter((link): link is typeof link & { href: string } => Boolean(link.href));
 
   return (

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { createServer } from 'vite';
 
 const MAX_COVER_KB = 500;
-const projectsDir = join(import.meta.dirname, '../src/content/projects');
+const contentDir = join(import.meta.dirname, '../src/content');
 
 const server = await createServer({
   server: { middlewareMode: true, ws: false },
@@ -14,20 +14,21 @@ const server = await createServer({
 });
 
 try {
-  const { allProjects, checkContent } = await server.ssrLoadModule('/src/content/check.ts');
+  const { projects, checkContent } = await server.ssrLoadModule('/src/content/check.ts');
   const issues = checkContent();
 
-  for (const { id } of allProjects) {
-    for (const file of readdirSync(join(projectsDir, id)).filter((f) => f.startsWith('cover.'))) {
-      const kb = Math.round(statSync(join(projectsDir, id, file)).size / 1024);
+  for (const { id, draft } of projects) {
+    const folder = `${draft ? 'drafts' : 'projects'}/${id}`;
+    for (const file of readdirSync(join(contentDir, folder)).filter((f) => f.startsWith('cover.'))) {
+      const kb = Math.round(statSync(join(contentDir, folder, file)).size / 1024);
       if (kb > MAX_COVER_KB) {
-        issues.push({ level: 'todo', where: `projects/${id}`, message: `${file} 有 ${kb} KB，建議壓到 ${MAX_COVER_KB} KB 以下` });
+        issues.push({ level: 'todo', where: folder, message: `${file} 有 ${kb} KB，建議壓到 ${MAX_COVER_KB} KB 以下` });
       }
     }
   }
 
-  console.log(`\n專案（${allProjects.length}）`);
-  for (const p of allProjects) {
+  console.log(`\n專案（${projects.length}）`);
+  for (const p of projects) {
     const flags = [p.draft && '草稿', p.featured && '精選', p.sample && '範例', !p.cover && '無封面'].filter(Boolean);
     console.log(`  ${p.date}  ${p.id}${flags.length ? `  [${flags.join('、')}]` : ''}`);
   }

@@ -1,17 +1,13 @@
 import { Mail, ArrowRight, FolderGit2 } from 'lucide-react';
 import { PersonalInfo } from '../types';
-import { GithubIcon, LinkedinIcon, XIcon } from './icons';
 
 interface HeroProps {
   info: PersonalInfo;
 }
 
-const socialLinkClass =
-  'inline-flex items-center justify-center h-12 w-12 rounded-full border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 transition';
-
 export function Hero({ info }: HeroProps) {
   return (
-    <section className="relative isolate overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
+    <section className="relative isolate overflow-hidden py-14 sm:py-20">
       {/* 背景光暈。section 需有 isolate，否則 -z-10 會落到 App 外層底色之下而看不見 */}
       <div aria-hidden="true" className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-cyan-500/15 dark:bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none -z-10" />
       <div aria-hidden="true" className="absolute top-1/3 right-1/4 w-[300px] h-[300px] bg-indigo-500/15 dark:bg-indigo-500/10 blur-[100px] rounded-full pointer-events-none -z-10" />
@@ -60,43 +56,6 @@ export function Hero({ info }: HeroProps) {
               <Mail className="w-4 h-4" />
               <span>聯絡我</span>
             </a>
-          </div>
-
-          {/* Social Links */}
-          <div className="motion-safe:animate-fadeUp [animation-delay:500ms] flex items-center gap-3 pt-4 text-slate-500 dark:text-slate-400">
-            {info.socials.github && (
-              <a
-                href={info.socials.github}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-                className={`${socialLinkClass} hover:text-slate-900 dark:hover:text-white`}
-              >
-                <GithubIcon className="w-5 h-5" />
-              </a>
-            )}
-            {info.socials.linkedin && (
-              <a
-                href={info.socials.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className={`${socialLinkClass} hover:text-cyan-700 dark:hover:text-cyan-400`}
-              >
-                <LinkedinIcon className="w-5 h-5" />
-              </a>
-            )}
-            {info.socials.x && (
-              <a
-                href={info.socials.x}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="X (Twitter)"
-                className={`${socialLinkClass} hover:text-sky-600 dark:hover:text-sky-400`}
-              >
-                <XIcon className="w-5 h-5" />
-              </a>
-            )}
           </div>
         </div>
       </div>

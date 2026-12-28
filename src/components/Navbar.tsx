@@ -11,7 +11,7 @@ interface NavbarProps {
 }
 
 // 順序需與 App.tsx 中區塊由上而下的順序一致，useActiveSection 依此判斷目前所在區塊
-const sectionIds: SectionId[] = ['about', 'skills', 'projects', 'experience', 'contact'];
+const sectionIds: SectionId[] = ['projects', 'experience', 'about', 'skills', 'contact'];
 
 interface ThemeToggleProps {
   theme: Theme;

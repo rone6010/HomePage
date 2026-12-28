@@ -15,6 +15,7 @@ export default defineProject({
     '暗黑模式與高度自訂視覺主題',
   ],
   tags: ['React', 'Tailwind CSS', 'Zustand', 'Vite'],
+  coverAlt: '示意圖：待辦、進行中、完成三欄看板，一張卡片正被拖到進行中',
   demoUrl: 'https://example.com/demo',
   githubUrl: 'https://github.com/example/dev-flow-hub',
   featured: true,

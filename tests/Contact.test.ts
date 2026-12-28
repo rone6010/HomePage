@@ -58,6 +58,12 @@ describe('Contact Component', () => {
     expect(screen.getByRole('link', { name: /Twitter/i })).toHaveAttribute('href', personalInfo.socials.x);
   });
 
+  it('links to the blog when one is configured', () => {
+    const socials = { blog: 'https://blog.jane.test' };
+    render(<Contact info={{ ...personalInfo, socials }} copy={sections.contact} />);
+    expect(screen.getByRole('link', { name: '部落格' })).toHaveAttribute('href', socials.blog);
+  });
+
   it('omits the social section when no profiles are configured', () => {
     render(<Contact info={{ ...personalInfo, socials: {} }} copy={sections.contact} />);
     expect(screen.queryByText('Find Me Online')).not.toBeInTheDocument();

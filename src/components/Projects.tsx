@@ -1,8 +1,9 @@
 import { useState, useMemo, useCallback } from 'react';
-import { FolderGit2, FolderOpen } from 'lucide-react';
+import { FolderGit2 } from 'lucide-react';
 import clsx from 'clsx';
 import { Project, ProjectCategory, PROJECT_CATEGORIES, SectionCopy } from '../types';
-import { ProjectCard } from './ProjectCard';
+import { FeaturedProject } from './FeaturedProject';
+import { ProjectRow } from './ProjectRow';
 import { ProjectModal } from './ProjectModal';
 import { SectionHeading } from './SectionHeading';
 
@@ -10,6 +11,9 @@ interface ProjectsProps {
   projects: Project[];
   copy: SectionCopy;
 }
+
+/** 專案超過這個數量才顯示分類篩選，數量少時一眼就能看完 */
+const FILTER_THRESHOLD = 8;
 
 export function Projects({ projects, copy }: ProjectsProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory | 'All'>('All');
@@ -21,9 +25,11 @@ export function Projects({ projects, copy }: ProjectsProps) {
     [projects],
   );
 
-  const filteredProjects = activeCategory === 'All'
+  const visibleProjects = activeCategory === 'All'
     ? projects
     : projects.filter(p => p.category === activeCategory);
+  const featured = visibleProjects.filter((p) => p.featured);
+  const others = visibleProjects.filter((p) => !p.featured);
 
   const handleOpenDetails = useCallback((p: Project) => setSelectedProject(p), []);
   const handleCloseDetails = useCallback(() => setSelectedProject(null), []);
@@ -37,55 +43,57 @@ export function Projects({ projects, copy }: ProjectsProps) {
           copy={copy}
         />
 
-        <div className="space-y-4">
-          {/* Category Filters */}
-          <div role="group" aria-label="專案分類篩選" className="flex flex-wrap items-center justify-center gap-2">
-            {categories.map((cat) => {
-              const isActive = activeCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setActiveCategory(cat)}
-                  aria-pressed={isActive}
-                  className={clsx(
-                    'px-4 py-3 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all',
-                    isActive
-                      ? 'bg-cyan-700 text-white shadow-md shadow-cyan-700/20'
-                      : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white',
-                  )}
-                >
-                  {cat === 'All' ? '全部專案 (All)' : cat}
-                </button>
-              );
-            })}
-          </div>
+        {projects.length > FILTER_THRESHOLD && (
+          <div className="space-y-4">
+            <div role="group" aria-label="專案分類篩選" className="flex flex-wrap items-center justify-center gap-2">
+              {categories.map((cat) => {
+                const isActive = activeCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveCategory(cat)}
+                    aria-pressed={isActive}
+                    className={clsx(
+                      'px-4 py-3 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all',
+                      isActive
+                        ? 'bg-cyan-700 text-white shadow-md shadow-cyan-700/20'
+                        : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white',
+                    )}
+                  >
+                    {cat === 'All' ? '全部專案 (All)' : cat}
+                  </button>
+                );
+              })}
+            </div>
 
-          {/* 篩選結果回饋：同時作為螢幕閱讀器的即時通知區 */}
-          <div role="status" aria-live="polite">
-            {filteredProjects.length > 0 ? (
-              <p className="text-center text-sm text-slate-600 dark:text-slate-400">
-                共 {filteredProjects.length} 個專案
-              </p>
-            ) : (
-              <div className="flex flex-col items-center gap-3 py-12 text-slate-600 dark:text-slate-400">
-                <FolderOpen className="w-10 h-10 text-slate-400 dark:text-slate-500" aria-hidden="true" />
-                <p>此分類下目前暫無專案，敬請期待！</p>
-              </div>
-            )}
+            {/* 篩選結果回饋：同時作為螢幕閱讀器的即時通知區 */}
+            <p role="status" className="text-center text-sm text-slate-600 dark:text-slate-400">
+              共 {visibleProjects.length} 個專案
+            </p>
           </div>
-        </div>
+        )}
 
-        {/* Projects Grid */}
-        {filteredProjects.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredProjects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                onOpenDetails={handleOpenDetails}
-              />
+        {featured.length > 0 && (
+          <div className="space-y-16 lg:space-y-20">
+            {featured.map((project) => (
+              <FeaturedProject key={project.id} project={project} onOpenDetails={handleOpenDetails} />
             ))}
+          </div>
+        )}
+
+        {others.length > 0 && (
+          <div className={clsx('space-y-2', featured.length > 0 && 'pt-8')}>
+            {featured.length > 0 && (
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white">其他作品</h3>
+            )}
+            <ul className="divide-y divide-slate-200 dark:divide-slate-800">
+              {others.map((project) => (
+                <li key={project.id}>
+                  <ProjectRow project={project} onOpenDetails={handleOpenDetails} />
+                </li>
+              ))}
+            </ul>
           </div>
         )}
       </div>

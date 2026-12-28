@@ -32,7 +32,7 @@ export const sections: Record<SectionId, SectionCopy> = {
     nav: '作品展示',
     eyebrow: 'Featured Portfolio',
     title: '精選 Side Projects',
-    description: '點選卡片可查看架構詳情與線上 Demo，未來將持續更新更多好玩的獨立作品。',
+    description: '點選作品可查看架構詳情與線上 Demo，未來將持續更新更多好玩的獨立作品。',
   },
   experience: {
     nav: '經歷',

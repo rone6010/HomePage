@@ -34,6 +34,13 @@ describe('About Component', () => {
     }
   });
 
+  it('omits the philosophy card when there are no principles', () => {
+    render(
+      <About info={{ ...info, principles: [] }} categories={[]} copy={sections.about} skillsCopy={sections.skills} />,
+    );
+    expect(screen.queryByText('開發理念')).not.toBeInTheDocument();
+  });
+
   it('handles empty skill categories gracefully', () => {
     renderAbout([]);
     expect(screen.getByText('Skills title')).toBeInTheDocument();

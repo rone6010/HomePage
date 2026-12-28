@@ -15,6 +15,7 @@ export default defineProject({
     '支援匯出至 Python/TypeScript SDK 代碼片段',
   ],
   tags: ['React', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'OpenAI'],
+  coverAlt: '示意圖：同一段提示詞在三個模型的輸出並排比對，並標出分數最高的一欄',
   demoUrl: 'https://example.com/demo',
   githubUrl: 'https://github.com/example/ai-prompt-studio',
   featured: true,

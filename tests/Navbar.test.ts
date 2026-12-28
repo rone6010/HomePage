@@ -109,7 +109,7 @@ describe('Navbar active section', () => {
       pendingFrames.push(cb);
       return pendingFrames.length;
     });
-    for (const id of ['about', 'skills', 'projects', 'experience', 'contact']) {
+    for (const id of ['projects', 'experience', 'about', 'skills', 'contact']) {
       const el = document.createElement('section');
       el.id = id;
       el.getBoundingClientRect = () => ({ top: sectionTops[id] ?? 1000 }) as DOMRect;
@@ -133,22 +133,22 @@ describe('Navbar active section', () => {
   it('marks the last section whose top has passed the header line', () => {
     render(<Navbar name="Kevin Chen" sections={copy} />);
 
-    setTops({ about: -200, skills: 500 });
+    setTops({ projects: 60 });
+    expect(currentLinks()).toEqual(['Nav projects']);
+
+    setTops({ projects: -1800, experience: -900, about: -200, skills: 500 });
     expect(currentLinks()).toEqual(['Nav about']);
 
     // 巢狀的 skills 位於 about 內，捲過其頂端後應改為 skills
-    setTops({ about: -900, skills: 40, projects: 700 });
+    setTops({ about: -900, skills: 40, contact: 700 });
     expect(currentLinks()).toEqual(['Nav skills']);
-
-    setTops({ projects: 60 });
-    expect(currentLinks()).toEqual(['Nav projects']);
   });
 
   it('treats the last section as current when scrolled to the bottom of the page', () => {
     render(<Navbar name="Kevin Chen" sections={copy} />);
     Object.defineProperty(window, 'scrollY', { value: 500, configurable: true });
 
-    setTops({ about: -3000, skills: -2500, projects: -1800, experience: -900, contact: 400 });
+    setTops({ projects: -3000, experience: -2500, about: -1800, skills: -900, contact: 400 });
 
     expect(currentLinks()).toEqual(['Nav contact']);
   });

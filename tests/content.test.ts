@@ -32,6 +32,18 @@ describe('buildProjects', () => {
     expect(result.map((p) => p.id)).toEqual(['newer', 'a-same', 'b-same', 'older']);
     expect(result.map((p) => p.cover)).toEqual([undefined, undefined, undefined, '/assets/older.webp']);
   });
+
+  it('marks projects in the drafts folder as drafts', () => {
+    const content = makeProject();
+    const result = buildProjects(
+      { './projects/live/project.ts': content, './drafts/wip/project.ts': content },
+      { './drafts/wip/cover.png': '/wip.png' },
+    );
+    expect(result.map(({ id, draft, cover }) => ({ id, draft, cover }))).toEqual([
+      { id: 'live', draft: false, cover: undefined },
+      { id: 'wip', draft: true, cover: '/wip.png' },
+    ]);
+  });
 });
 
 describe('checkProject', () => {
@@ -68,6 +80,7 @@ describe('other content checks', () => {
   it('finds project folders without project.ts', () => {
     const issues = checkFolders(['./projects/ok/project.ts', './projects/typo/projects.ts', './projects/typo/cover.webp']);
     expect(issues.map((issue) => issue.where)).toEqual(['projects/typo']);
+    expect(errorsOf(checkFolders(['./drafts/wip/notes.md']))).toEqual([]);
   });
 
   it('reports blank experience fields', () => {

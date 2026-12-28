@@ -8,11 +8,14 @@ if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) {
   process.exit(1);
 }
 
-const dir = join(import.meta.dirname, '../src/content/projects', id);
-if (existsSync(dir)) {
-  console.error(`專案已存在：src/content/projects/${id}`);
-  process.exit(1);
+const contentDir = join(import.meta.dirname, '../src/content');
+for (const folder of ['projects', 'drafts']) {
+  if (existsSync(join(contentDir, folder, id))) {
+    console.error(`專案已存在：src/content/${folder}/${id}`);
+    process.exit(1);
+  }
 }
+const dir = join(contentDir, 'drafts', id);
 
 const now = new Date();
 const date = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
@@ -38,12 +41,12 @@ export default defineProject({
   // githubUrl: 'https://github.com/',
   // featured: true, // 以大版面顯示在最前面
   status: 'In Progress',
-  draft: true, // 只在本機顯示；準備上線時刪掉這行
 });
 `,
 );
 
-console.log(`已建立 src/content/projects/${id}/project.ts（草稿）
+console.log(`已建立草稿 src/content/drafts/${id}/project.ts
   1. 填好內容，把封面圖存成同資料夾的 cover.webp
-  2. npm run dev 預覽
-  3. 刪掉 draft: true，用 npm run content 確認沒有遺漏`);
+  2. make dev 預覽（草稿只在本機看得到）
+  3. 上架：mv src/content/drafts/${id} src/content/projects/
+  4. make content 確認沒有遺漏`);
