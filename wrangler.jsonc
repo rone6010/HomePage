@@ -1,0 +1,9 @@
+// Cloudflare Workers 部署設定（靜態資產）。
+// 有這個檔，`npx wrangler deploy` 就會直接上傳 dist/，不會走自動設定
+// （自動設定要求 Vite 6 以上，本專案是 Vite 5）。
+// name 必須與 Cloudflare 上的 Worker 名稱一致。
+{
+  "name": "homepage",
+  "compatibility_date": "2026-12-28",
+  "assets": { "directory": "./dist" }
+}
