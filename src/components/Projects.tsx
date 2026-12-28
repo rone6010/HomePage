@@ -1,16 +1,17 @@
 import { useState, useMemo, useCallback } from 'react';
 import { FolderGit2, FolderOpen } from 'lucide-react';
 import clsx from 'clsx';
-import { Project, ProjectCategory, PROJECT_CATEGORIES } from '../types';
+import { Project, ProjectCategory, PROJECT_CATEGORIES, SectionCopy } from '../types';
 import { ProjectCard } from './ProjectCard';
 import { ProjectModal } from './ProjectModal';
 import { SectionHeading } from './SectionHeading';
 
 interface ProjectsProps {
   projects: Project[];
+  copy: SectionCopy;
 }
 
-export function Projects({ projects }: ProjectsProps) {
+export function Projects({ projects, copy }: ProjectsProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory | 'All'>('All');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
@@ -33,9 +34,7 @@ export function Projects({ projects }: ProjectsProps) {
         <SectionHeading
           id="projects-heading"
           icon={FolderGit2}
-          eyebrow="Featured Portfolio"
-          title="精選 Side Projects"
-          description="點選卡片可查看架構詳情與線上 Demo，未來將持續更新更多好玩的獨立作品。"
+          copy={copy}
         />
 
         <div className="space-y-4">

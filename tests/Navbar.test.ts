@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import { Navbar } from '../src/components/Navbar';
+import { sections as copy } from './fixtures';
 
 describe('Navbar Component', () => {
   beforeEach(() => {
@@ -9,17 +10,17 @@ describe('Navbar Component', () => {
   });
 
   it('renders brand name and navigation items', () => {
-    render(<Navbar name="Kevin Chen" />);
+    render(<Navbar name="Kevin Chen" sections={copy} />);
     expect(screen.getByText('Kevin Chen')).toBeInTheDocument();
-    expect(screen.getByText('關於我')).toBeInTheDocument();
-    expect(screen.getByText('專業技能')).toBeInTheDocument();
-    expect(screen.getByText('作品展示')).toBeInTheDocument();
-    expect(screen.getByText('經歷')).toBeInTheDocument();
-    expect(screen.getByText('聯絡我')).toBeInTheDocument();
+    expect(screen.getByText('Nav about')).toBeInTheDocument();
+    expect(screen.getByText('Nav skills')).toBeInTheDocument();
+    expect(screen.getByText('Nav projects')).toBeInTheDocument();
+    expect(screen.getByText('Nav experience')).toBeInTheDocument();
+    expect(screen.getByText('Nav contact')).toBeInTheDocument();
   });
 
   it('toggles theme when theme button is clicked', () => {
-    render(<Navbar name="Kevin Chen" />);
+    render(<Navbar name="Kevin Chen" sections={copy} />);
     const themeButtons = screen.getAllByRole('button', { name: /切換主題/i });
     expect(themeButtons.length).toBeGreaterThan(0);
     const themeBtn = themeButtons[0];
@@ -29,49 +30,49 @@ describe('Navbar Component', () => {
   });
 
   it('opens and closes mobile menu when hamburger button is clicked', () => {
-    render(<Navbar name="Kevin Chen" />);
+    render(<Navbar name="Kevin Chen" sections={copy} />);
     const menuBtn = screen.getByRole('button', { name: /開啟選單/i });
     
     // Initially mobile dropdown links are only in desktop nav
-    expect(screen.getAllByRole('link', { name: '關於我' })).toHaveLength(1);
+    expect(screen.getAllByRole('link', { name: 'Nav about' })).toHaveLength(1);
     
     // Open mobile menu
     fireEvent.click(menuBtn);
-    expect(screen.getAllByRole('link', { name: '關於我' })).toHaveLength(2);
+    expect(screen.getAllByRole('link', { name: 'Nav about' })).toHaveLength(2);
     
     // Clicking a mobile menu link closes the dropdown
-    const mobileLinks = screen.getAllByRole('link', { name: '關於我' });
+    const mobileLinks = screen.getAllByRole('link', { name: 'Nav about' });
     fireEvent.click(mobileLinks[1]);
-    expect(screen.getAllByRole('link', { name: '關於我' })).toHaveLength(1);
+    expect(screen.getAllByRole('link', { name: 'Nav about' })).toHaveLength(1);
   });
 
   it('closes the mobile menu with Escape and returns focus to the menu button', () => {
-    render(<Navbar name="Kevin Chen" />);
+    render(<Navbar name="Kevin Chen" sections={copy} />);
     const menuBtn = screen.getByRole('button', { name: /開啟選單/i });
     fireEvent.click(menuBtn);
-    expect(screen.getAllByRole('link', { name: '關於我' })).toHaveLength(2);
+    expect(screen.getAllByRole('link', { name: 'Nav about' })).toHaveLength(2);
 
     fireEvent.keyDown(window, { key: 'Escape' });
 
-    expect(screen.getAllByRole('link', { name: '關於我' })).toHaveLength(1);
+    expect(screen.getAllByRole('link', { name: 'Nav about' })).toHaveLength(1);
     expect(screen.getByRole('button', { name: /開啟選單/i })).toHaveFocus();
   });
 
   it('closes the mobile menu when clicking outside the header', () => {
-    render(<Navbar name="Kevin Chen" />);
+    render(<Navbar name="Kevin Chen" sections={copy} />);
     fireEvent.click(screen.getByRole('button', { name: /開啟選單/i }));
-    expect(screen.getAllByRole('link', { name: '關於我' })).toHaveLength(2);
+    expect(screen.getAllByRole('link', { name: 'Nav about' })).toHaveLength(2);
 
     // 點選選單內部不應關閉
     fireEvent.pointerDown(screen.getByRole('navigation', { name: '行動版主選單' }));
-    expect(screen.getAllByRole('link', { name: '關於我' })).toHaveLength(2);
+    expect(screen.getAllByRole('link', { name: 'Nav about' })).toHaveLength(2);
 
     fireEvent.pointerDown(document.body);
-    expect(screen.getAllByRole('link', { name: '關於我' })).toHaveLength(1);
+    expect(screen.getAllByRole('link', { name: 'Nav about' })).toHaveLength(1);
   });
 
   it('adds a tooltip describing what the theme toggle will do', () => {
-    render(<Navbar name="Kevin Chen" />);
+    render(<Navbar name="Kevin Chen" sections={copy} />);
     const [themeBtn] = screen.getAllByRole('button', { name: /切換主題/i });
     const before = themeBtn.getAttribute('title');
     expect(before).toMatch(/切換為(淺色|深色)模式/);
@@ -125,30 +126,30 @@ describe('Navbar active section', () => {
   });
 
   it('marks no link as current while still on the hero', () => {
-    render(<Navbar name="Kevin Chen" />);
+    render(<Navbar name="Kevin Chen" sections={copy} />);
     expect(screen.queryByRole('link', { current: 'location' })).not.toBeInTheDocument();
   });
 
   it('marks the last section whose top has passed the header line', () => {
-    render(<Navbar name="Kevin Chen" />);
+    render(<Navbar name="Kevin Chen" sections={copy} />);
 
     setTops({ about: -200, skills: 500 });
-    expect(currentLinks()).toEqual(['關於我']);
+    expect(currentLinks()).toEqual(['Nav about']);
 
     // 巢狀的 skills 位於 about 內，捲過其頂端後應改為 skills
     setTops({ about: -900, skills: 40, projects: 700 });
-    expect(currentLinks()).toEqual(['專業技能']);
+    expect(currentLinks()).toEqual(['Nav skills']);
 
     setTops({ projects: 60 });
-    expect(currentLinks()).toEqual(['作品展示']);
+    expect(currentLinks()).toEqual(['Nav projects']);
   });
 
   it('treats the last section as current when scrolled to the bottom of the page', () => {
-    render(<Navbar name="Kevin Chen" />);
+    render(<Navbar name="Kevin Chen" sections={copy} />);
     Object.defineProperty(window, 'scrollY', { value: 500, configurable: true });
 
     setTops({ about: -3000, skills: -2500, projects: -1800, experience: -900, contact: 400 });
 
-    expect(currentLinks()).toEqual(['聯絡我']);
+    expect(currentLinks()).toEqual(['Nav contact']);
   });
 });

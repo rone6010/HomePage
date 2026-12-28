@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "content": "node scripts/content.mjs",
+    "new-project": "node scripts/new-project.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

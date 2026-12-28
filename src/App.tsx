@@ -5,7 +5,7 @@ import { Projects } from './components/Projects';
 import { Experience } from './components/Experience';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
-import { personalInfo, skillCategories, projects, experiences } from './data/portfolioData';
+import { personalInfo, sections, skillCategories, projects, experiences } from './content';
 
 export default function App() {
   return (
@@ -16,13 +16,13 @@ export default function App() {
       >
         跳至主要內容
       </a>
-      <Navbar name={personalInfo.name} />
+      <Navbar name={personalInfo.name} sections={sections} />
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         <Hero info={personalInfo} />
-        <About info={personalInfo} categories={skillCategories} />
-        <Projects projects={projects} />
-        <Experience experiences={experiences} />
-        <Contact info={personalInfo} />
+        <About info={personalInfo} categories={skillCategories} copy={sections.about} skillsCopy={sections.skills} />
+        <Projects projects={projects} copy={sections.projects} />
+        <Experience experiences={experiences} copy={sections.experience} />
+        <Contact info={personalInfo} copy={sections.contact} />
       </main>
       <Footer info={personalInfo} />
     </div>

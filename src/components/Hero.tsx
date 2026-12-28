@@ -19,13 +19,15 @@ export function Hero({ info }: HeroProps) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center text-center space-y-6">
           {/* Status Badge */}
-          <div className="motion-safe:animate-fadeUp inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-cyan-700/30 dark:border-cyan-400/30 bg-cyan-500/10 text-cyan-800 dark:text-cyan-300 text-xs font-semibold tracking-wide">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75 motion-safe:animate-ping" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            <span>Open for Side Projects & Collaboration</span>
-          </div>
+          {info.availability && (
+            <div className="motion-safe:animate-fadeUp inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-cyan-700/30 dark:border-cyan-400/30 bg-cyan-500/10 text-cyan-800 dark:text-cyan-300 text-xs font-semibold tracking-wide">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75 motion-safe:animate-ping" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              <span>{info.availability}</span>
+            </div>
+          )}
 
           {/* Heading */}
           <h1 className="motion-safe:animate-fadeUp [animation-delay:100ms] text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white max-w-3xl">
@@ -84,9 +86,9 @@ export function Hero({ info }: HeroProps) {
                 <LinkedinIcon className="w-5 h-5" />
               </a>
             )}
-            {info.socials.twitter && (
+            {info.socials.x && (
               <a
-                href={info.socials.twitter}
+                href={info.socials.x}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="X (Twitter)"

@@ -1,20 +1,20 @@
 import { Briefcase, Calendar } from 'lucide-react';
-import { ExperienceItem } from '../types';
+import { ExperienceItem, SectionCopy } from '../types';
 import { SectionHeading } from './SectionHeading';
 
 interface ExperienceProps {
   experiences: ExperienceItem[];
+  copy: SectionCopy;
 }
 
-export function Experience({ experiences }: ExperienceProps) {
+export function Experience({ experiences, copy }: ExperienceProps) {
   return (
     <section id="experience" aria-labelledby="experience-heading" className="py-20 border-t border-slate-200/60 dark:border-slate-800/60 scroll-mt-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <SectionHeading
           id="experience-heading"
           icon={Briefcase}
-          eyebrow="Career Path"
-          title="經歷與里程碑"
+          copy={copy}
         />
 
         {/* Timeline */}

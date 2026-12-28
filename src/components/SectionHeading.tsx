@@ -1,21 +1,22 @@
 import type { LucideIcon } from 'lucide-react';
+import type { SectionCopy } from '../types';
 
 interface SectionHeadingProps {
   icon: LucideIcon;
-  eyebrow: string;
-  title: string;
+  copy: SectionCopy;
   /** 供所屬 <section> 以 aria-labelledby 引用 */
   id: string;
-  description?: string;
 }
 
-export function SectionHeading({ icon: Icon, eyebrow, title, id, description }: SectionHeadingProps) {
+export function SectionHeading({ icon: Icon, copy: { eyebrow, title, description }, id }: SectionHeadingProps) {
   return (
     <div className="text-center space-y-3">
-      <div className="inline-flex items-center gap-2 text-cyan-700 dark:text-cyan-400 font-semibold text-sm tracking-wider uppercase">
-        <Icon className="w-4 h-4" aria-hidden="true" />
-        <span>{eyebrow}</span>
-      </div>
+      {eyebrow && (
+        <div className="inline-flex items-center gap-2 text-cyan-700 dark:text-cyan-400 font-semibold text-sm tracking-wider uppercase">
+          <Icon className="w-4 h-4" aria-hidden="true" />
+          <span>{eyebrow}</span>
+        </div>
+      )}
       <h2 id={id} className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white text-balance">
         {title}
       </h2>

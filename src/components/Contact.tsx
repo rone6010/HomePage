@@ -1,11 +1,12 @@
 import { useState, useEffect, useRef } from 'react';
 import { Copy, Check, Send, Sparkles, AlertCircle } from 'lucide-react';
-import { PersonalInfo } from '../types';
+import { PersonalInfo, SectionCopy } from '../types';
 import { SectionHeading } from './SectionHeading';
 import { GithubIcon, LinkedinIcon, XIcon } from './icons';
 
 interface ContactProps {
   info: PersonalInfo;
+  copy: SectionCopy;
 }
 
 type CopyState = 'idle' | 'copied' | 'failed';
@@ -16,7 +17,7 @@ const copyLabels: Record<CopyState, string> = {
   failed: '複製失敗，請手動複製',
 };
 
-export function Contact({ info }: ContactProps) {
+export function Contact({ info, copy }: ContactProps) {
   const [copyState, setCopyState] = useState<CopyState>('idle');
   const timerRef = useRef<number | null>(null);
   const emailRef = useRef<HTMLParagraphElement>(null);
@@ -59,7 +60,7 @@ export function Contact({ info }: ContactProps) {
   const socialLinks = [
     { label: 'GitHub', href: info.socials.github, Icon: GithubIcon },
     { label: 'LinkedIn', href: info.socials.linkedin, Icon: LinkedinIcon },
-    { label: 'X (Twitter)', href: info.socials.twitter, Icon: XIcon },
+    { label: 'X (Twitter)', href: info.socials.x, Icon: XIcon },
   ].filter((link): link is typeof link & { href: string } => Boolean(link.href));
 
   return (
@@ -68,9 +69,7 @@ export function Contact({ info }: ContactProps) {
         <SectionHeading
           id="contact-heading"
           icon={Sparkles}
-          eyebrow="Get In Touch"
-          title="與我聯繫"
-          description="無論是 Side Project 合作、技術交流或任何有趣的點子，都非常歡迎隨時來信！"
+          copy={copy}
         />
 
         {/* Contact Card */}

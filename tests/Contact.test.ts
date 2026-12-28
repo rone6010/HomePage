@@ -3,11 +3,11 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { Contact } from '../src/components/Contact';
 import { Experience } from '../src/components/Experience';
 import { Footer } from '../src/components/Footer';
-import { personalInfo, experiences } from '../src/data/portfolioData';
+import { info as personalInfo, experiences, sections } from './fixtures';
 
 describe('Contact Component', () => {
   it('renders contact card with email', () => {
-    render(<Contact info={personalInfo} />);
+    render(<Contact info={personalInfo} copy={sections.contact} />);
     expect(screen.getByText(personalInfo.email)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /直接寄信/i })).toHaveAttribute('href', `mailto:${personalInfo.email}`);
   });
@@ -20,7 +20,7 @@ describe('Contact Component', () => {
       },
     });
 
-    render(<Contact info={personalInfo} />);
+    render(<Contact info={personalInfo} copy={sections.contact} />);
     const copyBtn = screen.getByRole('button', { name: /複製 Email 地址/i });
     fireEvent.click(copyBtn);
     expect(writeTextMock).toHaveBeenCalledWith(personalInfo.email);
@@ -33,7 +33,7 @@ describe('Contact Component', () => {
       clipboard: { writeText: vi.fn().mockRejectedValue(new Error('denied')) },
     });
 
-    render(<Contact info={personalInfo} />);
+    render(<Contact info={personalInfo} copy={sections.contact} />);
     fireEvent.click(screen.getByRole('button', { name: /複製 Email 地址/i }));
 
     expect(await screen.findByText('複製失敗，請手動複製')).toBeInTheDocument();
@@ -45,21 +45,21 @@ describe('Contact Component', () => {
   it('reports failure when the Clipboard API is unavailable', async () => {
     Object.assign(navigator, { clipboard: undefined });
 
-    render(<Contact info={personalInfo} />);
+    render(<Contact info={personalInfo} copy={sections.contact} />);
     fireEvent.click(screen.getByRole('button', { name: /複製 Email 地址/i }));
 
     expect(await screen.findByText('複製失敗，請手動複製')).toBeInTheDocument();
   });
 
   it('links to each configured social profile', () => {
-    render(<Contact info={personalInfo} />);
+    render(<Contact info={personalInfo} copy={sections.contact} />);
     expect(screen.getByRole('link', { name: /GitHub/i })).toHaveAttribute('href', personalInfo.socials.github);
     expect(screen.getByRole('link', { name: /LinkedIn/i })).toHaveAttribute('href', personalInfo.socials.linkedin);
-    expect(screen.getByRole('link', { name: /Twitter/i })).toHaveAttribute('href', personalInfo.socials.twitter);
+    expect(screen.getByRole('link', { name: /Twitter/i })).toHaveAttribute('href', personalInfo.socials.x);
   });
 
   it('omits the social section when no profiles are configured', () => {
-    render(<Contact info={{ ...personalInfo, socials: {} }} />);
+    render(<Contact info={{ ...personalInfo, socials: {} }} copy={sections.contact} />);
     expect(screen.queryByText('Find Me Online')).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /GitHub/i })).not.toBeInTheDocument();
   });
@@ -67,9 +67,9 @@ describe('Contact Component', () => {
 
 describe('Experience Component', () => {
   it('renders timeline with experience items', () => {
-    render(<Experience experiences={experiences} />);
-    expect(screen.getByText('經歷與里程碑')).toBeInTheDocument();
-    expect(screen.getByText('Career Path')).toBeInTheDocument();
+    render(<Experience experiences={experiences} copy={sections.experience} />);
+    expect(screen.getByText('Experience title')).toBeInTheDocument();
+    expect(screen.getByText('Experience eyebrow')).toBeInTheDocument();
     
     experiences.forEach((exp) => {
       expect(screen.getByText(new RegExp(exp.organization, 'i'))).toBeInTheDocument();

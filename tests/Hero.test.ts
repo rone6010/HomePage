@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { Hero } from '../src/components/Hero';
-import { personalInfo } from '../src/data/portfolioData';
+import { info as personalInfo } from './fixtures';
 
 describe('Hero Component', () => {
   it('renders hero title and personal info', () => {
@@ -12,6 +12,7 @@ describe('Hero Component', () => {
     }
     expect(screen.getByText(personalInfo.title)).toBeInTheDocument();
     expect(screen.getByText(personalInfo.tagline)).toBeInTheDocument();
+    expect(screen.getByText(personalInfo.availability!)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /探索 Side Projects/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /聯絡我/i })).toBeInTheDocument();
   });
@@ -34,11 +35,11 @@ describe('Hero Component', () => {
       expect(linkedinLink).toHaveAttribute('target', '_blank');
     }
 
-    if (personalInfo.socials.twitter) {
-      const twitterLink = screen.getByRole('link', { name: /twitter/i });
-      expect(twitterLink).toBeInTheDocument();
-      expect(twitterLink).toHaveAttribute('href', personalInfo.socials.twitter);
-      expect(twitterLink).toHaveAttribute('target', '_blank');
+    if (personalInfo.socials.x) {
+      const xLink = screen.getByRole('link', { name: /twitter/i });
+      expect(xLink).toBeInTheDocument();
+      expect(xLink).toHaveAttribute('href', personalInfo.socials.x);
+      expect(xLink).toHaveAttribute('target', '_blank');
     }
   });
 
@@ -48,6 +49,7 @@ describe('Hero Component', () => {
       title: 'Software Developer',
       tagline: 'Building great software',
       bio: 'Bio text',
+      principles: [],
       location: 'Remote',
       email: 'jane@example.com',
       socials: {}

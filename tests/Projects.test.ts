@@ -2,16 +2,16 @@ import { describe, it, expect } from 'vitest';
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import { Projects } from '../src/components/Projects';
 import { ProjectModal } from '../src/components/ProjectModal';
-import { projects } from '../src/data/portfolioData';
+import { projects, sections } from './fixtures';
 
 describe('Projects Component', () => {
   it('renders project list and filter buttons', () => {
-    render(<Projects projects={projects} />);
-    expect(screen.getByText('精選 Side Projects')).toBeInTheDocument();
-    expect(screen.getByText('Featured Portfolio')).toBeInTheDocument();
-    expect(screen.getByText('AI Prompt Studio')).toBeInTheDocument();
-    expect(screen.getByText('DevFlow Workspace')).toBeInTheDocument();
-    expect(screen.getByText('Git Visualizer CLI')).toBeInTheDocument();
+    render(<Projects projects={projects} copy={sections.projects} />);
+    expect(screen.getByText('Projects title')).toBeInTheDocument();
+    expect(screen.getByText('Projects eyebrow')).toBeInTheDocument();
+    expect(screen.getByText('Alpha')).toBeInTheDocument();
+    expect(screen.getByText('Beta')).toBeInTheDocument();
+    expect(screen.getByText('Gamma')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '全部專案 (All)' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Web App' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'AI / Data' })).toBeInTheDocument();
@@ -21,23 +21,23 @@ describe('Projects Component', () => {
   });
 
   it('filters projects when category button is clicked', () => {
-    render(<Projects projects={projects} />);
+    render(<Projects projects={projects} copy={sections.projects} />);
 
     // Filter to 'AI / Data'
     fireEvent.click(screen.getByRole('button', { name: 'AI / Data' }));
-    expect(screen.getByText('AI Prompt Studio')).toBeInTheDocument();
-    expect(screen.queryByText('DevFlow Workspace')).not.toBeInTheDocument();
-    expect(screen.queryByText('Git Visualizer CLI')).not.toBeInTheDocument();
+    expect(screen.getByText('Alpha')).toBeInTheDocument();
+    expect(screen.queryByText('Beta')).not.toBeInTheDocument();
+    expect(screen.queryByText('Gamma')).not.toBeInTheDocument();
 
     // Back to 'All'
     fireEvent.click(screen.getByRole('button', { name: '全部專案 (All)' }));
-    expect(screen.getByText('AI Prompt Studio')).toBeInTheDocument();
-    expect(screen.getByText('DevFlow Workspace')).toBeInTheDocument();
-    expect(screen.getByText('Git Visualizer CLI')).toBeInTheDocument();
+    expect(screen.getByText('Alpha')).toBeInTheDocument();
+    expect(screen.getByText('Beta')).toBeInTheDocument();
+    expect(screen.getByText('Gamma')).toBeInTheDocument();
   });
 
   it('opens details modal when clicking details button and closes it', () => {
-    render(<Projects projects={projects} />);
+    render(<Projects projects={projects} copy={sections.projects} />);
     const detailBtns = screen.getAllByRole('button', { name: /詳細資訊/i });
     fireEvent.click(detailBtns[0]);
     
@@ -46,7 +46,7 @@ describe('Projects Component', () => {
     expect(dialog).toBeInTheDocument();
     expect(screen.getByText('專案核心亮點 (Key Highlights)')).toBeInTheDocument();
     expect(screen.getByText('使用技術')).toBeInTheDocument();
-    expect(screen.getByText('支援多模型並行推論與回應時間/Token 消耗即時統計')).toBeInTheDocument();
+    expect(screen.getByText('Alpha highlight')).toBeInTheDocument();
 
     // Close modal via close button
     const closeBtn = screen.getByRole('button', { name: /關閉視窗/i });
@@ -55,7 +55,7 @@ describe('Projects Component', () => {
   });
 
   it('closes modal when backdrop is clicked', () => {
-    render(<Projects projects={projects} />);
+    render(<Projects projects={projects} copy={sections.projects} />);
     const detailBtns = screen.getAllByRole('button', { name: /詳細資訊/i });
     fireEvent.click(detailBtns[0]);
     
@@ -68,7 +68,7 @@ describe('Projects Component', () => {
   });
 
   it('closes modal when Escape key is pressed', () => {
-    render(<Projects projects={projects} />);
+    render(<Projects projects={projects} copy={sections.projects} />);
     const detailBtns = screen.getAllByRole('button', { name: /詳細資訊/i });
     fireEvent.click(detailBtns[0]);
     
@@ -80,13 +80,13 @@ describe('Projects Component', () => {
   });
 
   it('displays featured badge on featured projects', () => {
-    render(<Projects projects={projects} />);
+    render(<Projects projects={projects} copy={sections.projects} />);
     const featuredBadges = screen.getAllByText('Featured');
     expect(featuredBadges.length).toBeGreaterThan(0);
   });
 
   it('exposes the active filter with aria-pressed', () => {
-    render(<Projects projects={projects} />);
+    render(<Projects projects={projects} copy={sections.projects} />);
     const all = screen.getByRole('button', { name: '全部專案 (All)' });
     const webApp = screen.getByRole('button', { name: 'Web App' });
     expect(all).toHaveAttribute('aria-pressed', 'true');
@@ -99,7 +99,7 @@ describe('Projects Component', () => {
   });
 
   it('shows how many projects match the current filter', () => {
-    render(<Projects projects={projects} />);
+    render(<Projects projects={projects} copy={sections.projects} />);
     expect(screen.getByText(`共 ${projects.length} 個專案`)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'AI / Data' }));
@@ -107,18 +107,18 @@ describe('Projects Component', () => {
   });
 
   it('gives card action links names that identify the project', () => {
-    render(<Projects projects={projects} />);
-    expect(screen.getByRole('link', { name: '查看 AI Prompt Studio 原始碼' })).toHaveAttribute(
+    render(<Projects projects={projects} copy={sections.projects} />);
+    expect(screen.getByRole('link', { name: '查看 Alpha 原始碼' })).toHaveAttribute(
       'href',
       projects[0].githubUrl,
     );
-    expect(screen.getByRole('link', { name: '開啟 AI Prompt Studio Demo' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '開啟 Alpha Demo' })).toBeInTheDocument();
   });
 });
 
 describe('ProjectModal accessibility', () => {
   const openFirstProject = () => {
-    render(<Projects projects={projects} />);
+    render(<Projects projects={projects} copy={sections.projects} />);
     const trigger = screen.getAllByRole('button', { name: /詳細資訊/i })[0];
     trigger.focus();
     fireEvent.click(trigger);

@@ -3,20 +3,15 @@ import { Sun, Moon, Menu, X, Code2 } from 'lucide-react';
 import clsx from 'clsx';
 import { useTheme, Theme } from '../hooks/useTheme';
 import { useActiveSection } from '../hooks/useActiveSection';
+import type { SectionCopy, SectionId } from '../types';
 
 interface NavbarProps {
   name: string;
+  sections: Record<SectionId, SectionCopy>;
 }
 
-const navLinks = [
-  { label: '關於我', href: '#about' },
-  { label: '專業技能', href: '#skills' },
-  { label: '作品展示', href: '#projects' },
-  { label: '經歷', href: '#experience' },
-  { label: '聯絡我', href: '#contact' },
-];
-
-const sectionIds = navLinks.map((link) => link.href.slice(1));
+// 順序需與 App.tsx 中區塊由上而下的順序一致，useActiveSection 依此判斷目前所在區塊
+const sectionIds: SectionId[] = ['about', 'skills', 'projects', 'experience', 'contact'];
 
 interface ThemeToggleProps {
   theme: Theme;
@@ -41,7 +36,8 @@ function ThemeToggle({ theme, onToggle, className }: ThemeToggleProps) {
   );
 }
 
-export function Navbar({ name }: NavbarProps) {
+export function Navbar({ name, sections }: NavbarProps) {
+  const navLinks = sectionIds.map((id) => ({ label: sections[id].nav, href: `#${id}` }));
   const { theme, toggleTheme } = useTheme();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const activeId = useActiveSection(sectionIds);
