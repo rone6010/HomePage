@@ -5,5 +5,7 @@
 {
   "name": "homepage",
   "compatibility_date": "2026-12-28",
-  "assets": { "directory": "./dist" }
+  "assets": { "directory": "./dist" },
+  // main 以外的分支會跑 `wrangler preview`，缺少這個區塊會失敗；留空即可
+  "previews": {}
 }
